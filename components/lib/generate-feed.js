@@ -4,15 +4,15 @@ import fs from "fs"
 
 const POSTS_DIR = "./blog"
 
-function generateFeed() {
+function generateFeed(baseUrl) {
   let start = +new Date()
 
   const feed = new Feed({
     title: "Vert.x",
     description:
       "Vert.x is a tool-kit for building reactive applications on the JVM",
-    id: process.env.baseUrl,
-    link: process.env.baseUrl,
+    id: baseUrl,
+    link: `${baseUrl/blog}`,
     language: "en",
     favicon: "https://vertx.io/favicons/favicon.ico",
     generator: "Michel Krämer",

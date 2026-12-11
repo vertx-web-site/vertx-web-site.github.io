@@ -16,16 +16,6 @@ import remarkGfm from "remark-gfm"
 import remarkSmartypants from "remark-smartypants"
 import { createLoader } from "simple-functional-loader"
 
-// generate post metadata once per build and before the build starts
-generateAllPosts()
-generateFeed()
-generateRelatedPosts()
-await generateRemarkOgImages()
-
-const withBundleAnalyzer = nextBundleAnalyzer({
-  enabled: process.env.ANALYZE === "true",
-})
-
 // configure base path based on environment variable `VERTX_WEBSITE_BASEPATH`
 const basePath = (() => {
   let p = process.env.VERTX_WEBSITE_BASEPATH || ""
@@ -37,6 +27,22 @@ const basePath = (() => {
   }
   return p
 })()
+
+// URL to the website. MUST NOT end with a slash.
+const baseUrl =
+  process.env.NODE_ENV === "production"
+    ? `https://vertx.io${basePath}`
+    : `http://localhost:3000${basePath}`
+
+// generate post metadata once per build and before the build starts
+generateAllPosts()
+generateFeed(baseUrl)
+generateRelatedPosts()
+await generateRemarkOgImages()
+
+const withBundleAnalyzer = nextBundleAnalyzer({
+  enabled: process.env.ANALYZE === "true",
+})
 
 const steepColorTheme = JSON5.parse(
   fs.readFileSync("./components/lib/steep-color-theme.json", "utf8"),
@@ -62,11 +68,7 @@ const withMDX = nextMDX({
 const config = {
   env: {
     basePath,
-    // URL to the website. MUST NOT end with a slash.
-    baseUrl:
-      process.env.NODE_ENV === "production"
-        ? `https://vertx.io${basePath}`
-        : `http://localhost:3000${basePath}`,
+    baseUrl,
     buildDate: new Date().toISOString(),
   },
 
