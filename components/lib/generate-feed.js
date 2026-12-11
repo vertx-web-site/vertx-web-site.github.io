@@ -12,7 +12,7 @@ function generateFeed(baseUrl) {
     description:
       "Vert.x is a tool-kit for building reactive applications on the JVM",
     id: baseUrl,
-    link: `${baseUrl/blog}`,
+    link: `${baseUrl}/blog`,
     language: "en",
     favicon: "https://vertx.io/favicons/favicon.ico",
     generator: "Michel Krämer",
